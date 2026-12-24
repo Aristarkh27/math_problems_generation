@@ -1,0 +1,23 @@
+{
+  "name": "tfidf-logreg",
+  "version": "1.0.0",
+  "description": "TF-IDF (word 1-4-grams + character 2-5-grams) + logistic regression",
+  "topics": [
+    "Algebra",
+    "Counting & Probability",
+    "Geometry",
+    "Intermediate Algebra",
+    "Number Theory",
+    "Prealgebra",
+    "Precalculus",
+    "Word problems"
+  ],
+  "metrics": {
+    "macro_f1": 0.8271,
+    "accuracy": 0.9384
+  },
+  "train_size": 19472,
+  "test_size": 1819,
+  "sklearn_version": "1.9.1",
+  "trained_at": "2026-12-24T16:36:40+00:00"
+}

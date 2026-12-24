@@ -1,0 +1,8 @@
+# Only what the image needs is allowed in.
+*
+!app
+!artifacts
+!migrations
+!alembic.ini
+!pyproject.toml
+**/__pycache__

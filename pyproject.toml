@@ -1,0 +1,58 @@
+[project]
+name = "math-topic-api"
+version = "1.0.0"
+description = "FastAPI service that predicts the topic of a math problem"
+requires-python = ">=3.13"
+# Pinned: the saved model must be loaded by the same scikit-learn version that trained it.
+dependencies = [
+    "alembic==1.20.1",
+    "fastapi==0.168.4",
+    "joblib==1.6.0",
+    "numpy==2.5.3",
+    "psycopg[binary]==3.3.11",
+    "pwdlib[argon2]==0.4.2",
+    "pydantic==2.13.5",
+    "pydantic-settings==2.16.4",
+    "pyjwt==2.15.0",
+    "python-multipart==0.0.32",
+    "scikit-learn==1.9.1",
+    "sqlalchemy==2.1.10",
+    "uvicorn[standard]==0.54.0",
+]
+
+[project.optional-dependencies]
+dev = ["httpx==0.29.0", "mypy==2.3.1", "pytest==9.1.1", "ruff==0.16.9"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["app", "app.routers", "app.services"]
+
+[tool.setuptools.package-data]
+app = ["experiments.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+extend-exclude = ["*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+"ml/*" = ["S310"]
+
+[tool.mypy]
+strict = true
+plugins = ["pydantic.mypy"]
+packages = ["app", "ml", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["joblib.*", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

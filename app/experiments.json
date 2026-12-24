@@ -1,0 +1,440 @@
+[
+  {
+    "name": "constant",
+    "description": "Always predicts the most frequent topic",
+    "model_type": "constant",
+    "parameters": [
+      {
+        "name": "strategy",
+        "value": "most_frequent"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.105,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "accuracy",
+        "value": 0.725,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "macro_f1_math",
+        "value": 0.0,
+        "std": null
+      }
+    ]
+  },
+  {
+    "name": "knn-tfidf",
+    "description": "K nearest neighbours, cosine similarity",
+    "model_type": "knn",
+    "parameters": [
+      {
+        "name": "k",
+        "value": "5"
+      },
+      {
+        "name": "features",
+        "value": "word 1-2-grams + character 2-5-grams"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.774,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "accuracy",
+        "value": 0.915,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "macro_f1_math",
+        "value": 0.666,
+        "std": null
+      }
+    ]
+  },
+  {
+    "name": "logreg-baseline",
+    "description": "Project baseline",
+    "model_type": "logistic_regression",
+    "parameters": [
+      {
+        "name": "C",
+        "value": "50"
+      },
+      {
+        "name": "features",
+        "value": "word 1-2-grams + character 2-5-grams"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "val",
+        "name": "macro_f1",
+        "value": 0.834,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.816,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "accuracy",
+        "value": 0.934,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "macro_f1_math",
+        "value": 0.699,
+        "std": null
+      }
+    ]
+  },
+  {
+    "name": "fasttext",
+    "description": "Simplest neural network, 5 seeds",
+    "model_type": "fasttext",
+    "parameters": [
+      {
+        "name": "dim",
+        "value": "64"
+      },
+      {
+        "name": "dropout",
+        "value": "0.3"
+      },
+      {
+        "name": "epochs",
+        "value": "12"
+      },
+      {
+        "name": "learning_rate",
+        "value": "0.01"
+      },
+      {
+        "name": "seeds",
+        "value": "5"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.802,
+        "std": 0.011
+      },
+      {
+        "split": "test",
+        "name": "accuracy",
+        "value": 0.926,
+        "std": 0.003
+      },
+      {
+        "split": "test",
+        "name": "macro_f1_math",
+        "value": 0.686,
+        "std": 0.011
+      }
+    ]
+  },
+  {
+    "name": "fasttext-aug-numbers",
+    "description": "fastText with number replacement, 3 seeds",
+    "model_type": "fasttext",
+    "parameters": [
+      {
+        "name": "dim",
+        "value": "64"
+      },
+      {
+        "name": "dropout",
+        "value": "0.3"
+      },
+      {
+        "name": "epochs",
+        "value": "12"
+      },
+      {
+        "name": "learning_rate",
+        "value": "0.01"
+      },
+      {
+        "name": "seeds",
+        "value": "3"
+      },
+      {
+        "name": "augmentation",
+        "value": "number replacement"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.801,
+        "std": 0.005
+      }
+    ]
+  },
+  {
+    "name": "fasttext-aug-variables",
+    "description": "fastText with variable renaming, 3 seeds",
+    "model_type": "fasttext",
+    "parameters": [
+      {
+        "name": "dim",
+        "value": "64"
+      },
+      {
+        "name": "dropout",
+        "value": "0.3"
+      },
+      {
+        "name": "epochs",
+        "value": "12"
+      },
+      {
+        "name": "learning_rate",
+        "value": "0.01"
+      },
+      {
+        "name": "seeds",
+        "value": "3"
+      },
+      {
+        "name": "augmentation",
+        "value": "variable renaming"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.8,
+        "std": 0.008
+      }
+    ]
+  },
+  {
+    "name": "fasttext-aug-dropout",
+    "description": "fastText with token dropout, 3 seeds",
+    "model_type": "fasttext",
+    "parameters": [
+      {
+        "name": "dim",
+        "value": "64"
+      },
+      {
+        "name": "dropout",
+        "value": "0.3"
+      },
+      {
+        "name": "epochs",
+        "value": "12"
+      },
+      {
+        "name": "learning_rate",
+        "value": "0.01"
+      },
+      {
+        "name": "seeds",
+        "value": "3"
+      },
+      {
+        "name": "augmentation",
+        "value": "token dropout"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.8,
+        "std": 0.008
+      }
+    ]
+  },
+  {
+    "name": "fasttext-aug-all",
+    "description": "fastText with all augmentations, 3 seeds",
+    "model_type": "fasttext",
+    "parameters": [
+      {
+        "name": "dim",
+        "value": "64"
+      },
+      {
+        "name": "dropout",
+        "value": "0.3"
+      },
+      {
+        "name": "epochs",
+        "value": "12"
+      },
+      {
+        "name": "learning_rate",
+        "value": "0.01"
+      },
+      {
+        "name": "seeds",
+        "value": "3"
+      },
+      {
+        "name": "augmentation",
+        "value": "all"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.794,
+        "std": 0.011
+      }
+    ]
+  },
+  {
+    "name": "linear-svm",
+    "description": "Linear SVM on the baseline features",
+    "model_type": "linear_svm",
+    "parameters": [
+      {
+        "name": "C",
+        "value": "1"
+      },
+      {
+        "name": "class_weight",
+        "value": "balanced"
+      },
+      {
+        "name": "features",
+        "value": "word 1-2-grams + character 2-5-grams"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "val",
+        "name": "macro_f1",
+        "value": 0.833,
+        "std": null
+      }
+    ]
+  },
+  {
+    "name": "ensemble-logreg-fasttext",
+    "description": "Averaged probabilities of logistic regression and fastText",
+    "model_type": "ensemble",
+    "parameters": [
+      {
+        "name": "logreg_weight",
+        "value": "0.7"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "val",
+        "name": "macro_f1",
+        "value": 0.831,
+        "std": null
+      }
+    ]
+  },
+  {
+    "name": "logreg-long-ngrams",
+    "description": "Logistic regression with word n-grams up to 4",
+    "model_type": "logistic_regression",
+    "parameters": [
+      {
+        "name": "C",
+        "value": "50"
+      },
+      {
+        "name": "features",
+        "value": "word 1-4-grams + character 2-5-grams"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train 16551 / val 2921 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "val",
+        "name": "macro_f1",
+        "value": 0.841,
+        "std": null
+      }
+    ]
+  },
+  {
+    "name": "logreg-improved",
+    "description": "logreg-long-ngrams retrained on train + val; the service runs this configuration",
+    "model_type": "logistic_regression",
+    "parameters": [
+      {
+        "name": "C",
+        "value": "50"
+      },
+      {
+        "name": "features",
+        "value": "word 1-4-grams + character 2-5-grams"
+      }
+    ],
+    "dataset_version": "GSM8K + MATH (PRM800K split), train + val 19472 / test 1819",
+    "status": "completed",
+    "metrics": [
+      {
+        "split": "test",
+        "name": "macro_f1",
+        "value": 0.829,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "accuracy",
+        "value": 0.939,
+        "std": null
+      },
+      {
+        "split": "test",
+        "name": "macro_f1_math",
+        "value": 0.709,
+        "std": null
+      }
+    ]
+  }
+]
